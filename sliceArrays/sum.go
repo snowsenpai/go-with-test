@@ -1,12 +1,8 @@
 package main
 
-// import "fmt"
-
-func Sum(numbers [5]int) int {
+func Sum(numbers []int) int {
 	var sum int
-	for _, number := range numbers {
-		//? the println below causes ExampleSum to fail
-		// fmt.Println(number)
+	for number := range numbers {
 		sum += number
 	}
 	return sum

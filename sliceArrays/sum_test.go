@@ -6,18 +6,20 @@ import (
 )
 
 func ExampleSum() {
-	result := Sum([5]int{1,2,3,4,5})
+	result := Sum([]int{1,2,3,4,5})
 	fmt.Println(result)
 	// Output: 15
 }
 
 func TestSum(t *testing.T) {
-	numbers := [5]int{1, 2, 3, 4, 5}
+	t.Run("sum collection of any size", func(t *testing.T) {
+		numbers := []int{3,4,5}
 
-	got := Sum(numbers)
-	want := 15
+		got := Sum(numbers)
+		want := 12
 
-	if got != want {
-		t.Errorf("got %d want %d given, %v", got, want, numbers)
-	}
+		if got != want {
+			t.Errorf("got %d want %d given, %v", got, want, numbers)
+		}
+	})
 }
