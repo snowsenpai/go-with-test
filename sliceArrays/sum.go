@@ -17,3 +17,17 @@ func SumAll(numberCollections ...[]int) []int {
 
 	return collectionSums
 }
+
+func SumAllTails(numberCollections ...[]int) []int {
+	var sumOfTails []int
+
+	for _, numbers := range numberCollections {
+		if len(numbers) == 0 {
+			sumOfTails = append(sumOfTails, 0)
+		} else {
+			tails := numbers[1:]
+			sumOfTails = append(sumOfTails, Sum(tails))
+		}
+	}
+	return sumOfTails
+}
