@@ -1,8 +1,15 @@
 package main
 
-import "errors"
+const (
+	ErrNotFound   = DictionaryErr("could not find the word you were looking for")
+	ErrWordExists = DictionaryErr("cannot add word because it already exists")
+)
 
-var ErrNotFound error = errors.New("could not find the word you were looking for")
+type DictionaryErr string
+
+func (e DictionaryErr) Error() string {
+	return string(e)
+}
 
 type Dictionary map[string]string
 
@@ -13,4 +20,18 @@ func (d Dictionary) Search(keyword string) (string, error) {
 	}
 
 	return definition, nil
+}
+
+func (d Dictionary) Add(keyword, definition string) error {
+	_, err := d.Search(keyword)
+
+	switch err {
+	case ErrNotFound:
+		d[keyword] = definition
+	case nil:
+		return ErrWordExists
+	default:
+		return err
+	}
+	return nil
 }
