@@ -26,9 +26,9 @@ func TestAdd(t *testing.T) {
 		dictionary := Dictionary{}
 		keyword := "test"
 		definition := "this is just a test"
-	
+
 		err := dictionary.Add(keyword, definition)
-	
+
 		assertError(t, err, nil)
 		assertDefinition(t, dictionary, keyword, definition)
 	})
@@ -36,12 +36,55 @@ func TestAdd(t *testing.T) {
 		keyword := "test"
 		definition := "this is just a test"
 		dictionary := Dictionary{keyword: definition}
-	
+
 		err := dictionary.Add(keyword, "new test")
-	
+
 		assertError(t, err, ErrWordExists)
 		assertDefinition(t, dictionary, keyword, definition)
 	})
+}
+
+func TestUpdate(t *testing.T) {
+	t.Run("existing word", func(t *testing.T) {
+		keyword := "test"
+		definition := "this is just a test"
+		dictionary := Dictionary{keyword: definition}
+		newDefinition := "new test"
+
+		err := dictionary.Update(keyword, newDefinition)
+
+		assertError(t, err, nil)
+		assertDefinition(t, dictionary, keyword, newDefinition)
+	})
+	t.Run("new word", func(t *testing.T) {
+		keyword := "test"
+		definition := "this is just a test"
+		dictionary := Dictionary{}
+
+		err := dictionary.Update(keyword, definition)
+
+		assertError(t, err, ErrWordDoesNotExist)
+	})
+}
+
+func TestDelete(t *testing.T) {
+	t.Run("existing word", func(t *testing.T) {
+		keyword := "test"
+		dictionary := Dictionary{keyword: "test definition"}
+
+		err := dictionary.Delete(keyword)
+		assertError(t, err, nil)
+
+		_, err = dictionary.Search(keyword)
+		assertError(t, err, ErrNotFound)
+	})
+	t.Run("non-existing word", func(t *testing.T) {
+		keyword := "impossible"
+		dictionary := Dictionary{}
+
+		err := dictionary.Delete(keyword)
+		assertError(t, err, ErrWordDoesNotExist)
+ 	})
 }
 
 func assertStrings(t testing.TB, got, want string) {
@@ -52,7 +95,7 @@ func assertStrings(t testing.TB, got, want string) {
 	}
 }
 
-func assertError(t testing.TB, got, want error)  {
+func assertError(t testing.TB, got, want error) {
 	t.Helper()
 
 	if got != want {
